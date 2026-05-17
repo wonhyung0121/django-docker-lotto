@@ -1,0 +1,17 @@
+{% extends 'lotto/base.html' %}
+
+{% block content %}
+<h2>관리자 대시보드</h2>
+
+<p>전체 판매 복권 수: {{ ticket_count }}</p>
+<p>전체 추첨 횟수: {{ draw_count }}</p>
+<p>전체 당첨 확인 결과 수: {{ result_count }}</p>
+
+<p>
+    <a href="{% url 'lotto:draw_lotto' %}">추첨하기</a>
+</p>
+
+<p>
+    <a href="{% url 'lotto:winners' %}">당첨 내역 확인</a>
+</p>
+{% endblock %}

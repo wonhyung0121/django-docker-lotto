@@ -1,0 +1,16 @@
+{% extends 'lotto/base.html' %}
+
+{% block content %}
+<h2>홈</h2>
+
+<p>6/45 로또 웹 사이트입니다.</p>
+
+{% if latest_draw %}
+    <h3>최근 추첨 결과</h3>
+    <p>{{ latest_draw.round_number }}회차</p>
+    <p>당첨 번호: {{ latest_draw.winning_numbers }}</p>
+    <p>보너스 번호: {{ latest_draw.bonus_number }}</p>
+{% else %}
+    <p>아직 추첨 결과가 없습니다.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'lotto/base.html' %}
+
+{% block content %}
+<h2>당첨 내역</h2>
+
+<table border="1">
+    <tr>
+        <th>회차</th>
+        <th>사용자</th>
+        <th>복권 번호</th>
+        <th>일치 개수</th>
+        <th>보너스 일치</th>
+        <th>등수</th>
+    </tr>
+
+    {% for result in results %}
+    <tr>
+        <td>{{ result.draw.round_number }}</td>
+        <td>{{ result.ticket.user.username }}</td>
+        <td>{{ result.ticket.numbers }}</td>
+        <td>{{ result.match_count }}</td>
+        <td>{{ result.bonus_match }}</td>
+        <td>{{ result.rank }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">당첨 확인 내역이 없습니다.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

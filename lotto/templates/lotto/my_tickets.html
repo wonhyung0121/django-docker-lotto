@@ -1,0 +1,25 @@
+{% extends 'lotto/base.html' %}
+
+{% block content %}
+<h2>내 복권 목록</h2>
+
+<table border="1">
+    <tr>
+        <th>번호</th>
+        <th>구매 방식</th>
+        <th>구매 시간</th>
+    </tr>
+
+    {% for ticket in tickets %}
+    <tr>
+        <td>{{ ticket.numbers }}</td>
+        <td>{{ ticket.get_purchase_type_display }}</td>
+        <td>{{ ticket.created_at }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">구매한 복권이 없습니다.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

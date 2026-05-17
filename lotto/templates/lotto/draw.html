@@ -1,0 +1,12 @@
+{% extends 'lotto/base.html' %}
+
+{% block content %}
+<h2>추첨하기</h2>
+
+<p>관리자만 추첨을 실행할 수 있습니다.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">이번 회차 추첨 실행</button>
+</form>
+{% endblock %}
